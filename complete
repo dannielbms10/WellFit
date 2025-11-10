@@ -1,0 +1,98 @@
+wellfit/
+ ├─ src/
+ │    ├─ pages/
+ │    │    ├─ Landing.jsx
+ │    │    ├─ Login.jsx
+ │    │    ├─ Onboarding.jsx
+ │    │    └─ Dashboard.jsx
+ │    ├─ components/
+ │    │    ├─ MealCard.jsx
+ │    │    ├─ ExerciseTips.jsx
+ │    │    └─ EvolutionChart.jsx
+ │    ├─ utils/
+ │    │    └─ dietCalculator.js
+ │    ├─ firebaseConfig.js
+ │    ├─ firebaseAuthHelpers.js
+ │    ├─ App.jsx
+ │    ├─ main.jsx
+ │    └─ styles.css
+ ├─ package.json
+ └─ index.html
+import React from 'react';
+
+export default function MealCard({ meal, onSwap }) {
+  return (
+    <div className="card">
+      <p>{meal.nome} - {meal.cal} cal</p>
+      <button className="btn outline" onClick={() => onSwap(meal)}>Trocar</button>
+    </div>
+  );
+}
+import React from 'react';
+
+export default function ExerciseTips({ tips }) {
+  return (
+    <div className="card">
+      <h3>Dicas de Exercícios</h3>
+      <ul>{tips.map((t, i) => <li key={i}>{t}</li>)}</ul>
+    </div>
+  );
+}
+import React from 'react';
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+
+export default function EvolutionChart({ data }) {
+  return (
+    <div className="card" style={{ height: 200 }}>
+      <ResponsiveContainer width="100%" height="100%">
+        <LineChart data={data}>
+          <XAxis dataKey="semana" />
+          <YAxis />
+          <Tooltip />
+          <Line dataKey="peso" stroke="#82ca9d" strokeWidth={3} />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+export function generatePlan({ peso, altura, idade, objetivo, naoCome }) {
+  // Mock simples, você pode expandir para cálculo real
+  const calories = objetivo === 'Emagrecimento' ? 2000 : 2800;
+  const protein = Math.round(peso * 2);
+  const carbs = Math.round((calories*0.5)/4);
+  const fat = Math.round((calories*0.25)/9);
+
+  return {
+    calories,
+    protein,
+    carbs,
+    fat,
+    meals: [
+      { nome: 'Omelete', cal: 250 },
+      { nome: 'Frango Grelhado', cal: 400 },
+      { nome: 'Salada', cal: 120 },
+    ],
+    exercises: objetivo === 'Emagrecimento' ? ['3x cardio','2x musculação'] : ['3x musculação','1x cardio']
+  };
+}
+{
+  "name": "wellfit",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^9.23.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.14.2",
+    "framer-motion": "^10.12.16",
+    "recharts": "^2.6.2"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
