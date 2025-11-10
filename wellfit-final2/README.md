@@ -1,0 +1,1 @@
+WellFit - Final package. Upload all files to your GitHub repo and Deploy on Vercel.
