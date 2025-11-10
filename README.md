@@ -1,1 +1,1 @@
-WellFit - Final package. Upload all files to your GitHub repo and Deploy on Vercel.
+WellFit - React Router + Firebase version. Upload to GitHub and deploy on Vercel.
